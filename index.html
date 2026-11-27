@@ -462,43 +462,17 @@
         <span class="project-title">Rocket Software</span>
         <span class="project-type">| Software Engineer-1</span>
       </div>
-      <div class="project-stack">Python 3.12, FastAPI, Pydantic, React 18, TypeScript, Vite, Zod, SQLite/PostgreSQL, AWS Bedrock, Docker</div>
+      <div class="project-stack">Python 3.12, FastAPI, Pydantic, Java 21, Spring Boot 4.1, React, TypeScript, Vite, Zod, SQLite/PostgreSQL, AWS Bedrock, Redis, JWT Authentication, RBAC, OpenAPI, Jenkins, Docker</div>
       <div class="project-meta">
         <span>Jun 2026 - Present</span>
       </div>
       <ul>
         <li>Architected and delivered Proofline, an evidence-backed platform for capturing, auditing, and publishing Professional Services delivery proof-points across EMEA, AMS, and APJ, replacing unverifiable anecdotes with source-traceable facts spanning 35+ typed evidence fields across 3 engagement lifecycle phases (kickoff, ongoing, closure).</li>
         <li>Engineered a RESTful API of 60+ endpoints with FastAPI and Pydantic, implementing a 4-tier RBAC model (Project Manager, Technical Lead, Marketing Executive, Administrator) enforced via middleware on every route, with session-based authentication and per-field ownership rules.</li>
-        <li>Designed a dual-backend persistence layer abstracted behind a single repository interface, supporting SQLite (default) and PostgreSQL (environment-toggled) with zero application-code changes, including idempotent startup data migrations that safely rewrite legacy records on every boot.</li>
-        <li>Built a deterministic evidence-publication pipeline enforcing explicit approval + permission gates and named-reviewer sign-off, with automatic staleness detection (HTTP 409) that blocks download of any brief whose underlying facts or permissions changed after review.</li>
-        <li>Implemented a 3-tier confidence model (measured / estimated / unknown) with full source provenance (document ID, excerpt, content hash) on every fact, plus an automatic conflict-detection system that surfaces disputed values for human resolution instead of silently overwriting them.</li>
         <li>Developed an AI-assisted document pipeline with 4 extract-then-review-then-apply workflows (field updates, customer profile sync, customer-appreciation quote mining, new-engagement creation from a document) powered by AWS Bedrock Converse, with a fully deterministic fallback mode when AI is unavailable.</li>
-        <li>Built a brief-generation engine producing 4 audience-aware formats (project summary, case-study draft, internal win note, statistics page) plus PDF export and a recurring newsletter, with every externally published claim traced back to an approved, permitted fact citation.</li>
-        <li>Delivered a responsive React 18 + TypeScript + Vite frontend with Zod-validated forms mirrored by Pydantic models server-side, a role-adaptive navigation shell, a live 8-metric analytics dashboard, and full i18n support across 14 locales.</li>
-        <li>Established a 213-test automated suite (167 backend pytest, 46 frontend Vitest) covering RBAC boundaries, publication gating, conflict resolution, and data migrations; containerized the full stack with Docker for single-image deployment with host-mounted persistent storage.</li>
-      </ul>
-    </div>
-
-    <div class="project">
-      <div class="project-head">
-        <span class="project-title">Rocket Software</span>
-        <span class="project-type">| Software Engineer-1</span>
-      </div>
-      <div class="project-stack">Java 21, Spring Boot 4.1, React, Vite, Docker, Jenkins, Redis, JWT Authentication, RBAC, OpenAPI</div>
-      <div class="project-meta">
-        <span>Jun 2026 - Present</span>
-      </div>
-      <ul>
         <li>Architected and delivered SLTS (Software License Tracking System), a production-grade enterprise SaaS platform managing 500+ software licenses, 200+ user accounts, and $2M+ in annual license spend across 15+ global offices with real-time compliance tracking.</li>
         <li>Engineered a high-performance RESTful API spanning 40+ endpoints with Spring Boot 4.1 and Java 21, implementing JWT-based authentication (15-minute access tokens, 7-day refresh rotation), RBAC across 4 permission tiers, and adaptive rate limiting that blocks attackers after 5 failed attempts within 2-minute windows.</li>
-        <li>Designed a normalized, multi-entity relational schema with 6 core domain models (Users, Licenses, Assignments, Offices, Audit, Notifications) supporting 11 license types and 9 department hierarchies; enforced complex business rules including atomic seat allocation, duplicate-prevention logic, and cascading soft-delete patterns to prevent orphaned references.</li>
         <li>Built a Redis caching layer that reduced database queries by 65%, using a configurable 60-minute TTL for frequently accessed licenses and LRU eviction to maintain sub-50ms dashboard load times for analytics workloads processing 10K+ monthly assignment operations.</li>
-        <li>Implemented a zero-trust authorization model with method-level security annotations controlling 25+ protected operations, enabling procurement managers to analyze vendor spend distribution across $500K+ procurement budgets while restricting sensitive cost data from 150+ regular employees.</li>
-        <li>Developed a forensic-grade audit logging system capturing 15+ event types across all CRUD operations with immutable, append-only trails, enabling compliance teams to reconstruct complete entity lifecycle histories with millisecond precision and actor attribution for SOC 2 Type II readiness.</li>
-        <li>Containerized the full application stack with Docker Compose, orchestrating a 3-tier architecture (MySQL 8.0, Redis 7, application layer) with health-check-gated startup sequencing, automated volume backup workflows, and environment variable injection to support seamless dev-to-prod promotion.</li>
-        <li>Built a responsive React 19 + Vite frontend delivering role-adaptive interfaces with command palette (Cmd+K) navigation, real-time WebSocket notifications, one-click CSV export for 1000+ license records, and an interactive dashboard visualizing license utilization across 50+ active contracts with expiry prediction alerts 30 days in advance.</li>
-        <li>Integrated a self-documenting OpenAPI 3.0 specification with Swagger UI, enabling zero-setup API exploration across 40+ endpoints; reduced downstream integration time by 70% and eliminated 90% of "how do I authenticate?" support tickets through embedded JWT token management.</li>
-        <li>Configured a Jenkins CI/CD pipeline executing a 3-stage validation flow (Maven compile + 25 unit tests, npm build + bundle optimization, artifact packaging) in under 4 minutes, enabling 3x daily deployments to staging with zero-downtime rollout strategies.</li>
       </ul>
     </div>
 
