@@ -462,6 +462,28 @@
         <span class="project-title">Rocket Software</span>
         <span class="project-type">| Software Engineer-1</span>
       </div>
+      <div class="project-stack">Python 3.12, FastAPI, Pydantic, React 18, TypeScript, Vite, Zod, SQLite/PostgreSQL, AWS Bedrock, Docker</div>
+      <div class="project-meta">
+        <span>Jun 2026 - Present</span>
+      </div>
+      <ul>
+        <li>Architected and delivered Proofline, an evidence-backed platform for capturing, auditing, and publishing Professional Services delivery proof-points across EMEA, AMS, and APJ, replacing unverifiable anecdotes with source-traceable facts spanning 35+ typed evidence fields across 3 engagement lifecycle phases (kickoff, ongoing, closure).</li>
+        <li>Engineered a RESTful API of 60+ endpoints with FastAPI and Pydantic, implementing a 4-tier RBAC model (Project Manager, Technical Lead, Marketing Executive, Administrator) enforced via middleware on every route, with session-based authentication and per-field ownership rules.</li>
+        <li>Designed a dual-backend persistence layer abstracted behind a single repository interface, supporting SQLite (default) and PostgreSQL (environment-toggled) with zero application-code changes, including idempotent startup data migrations that safely rewrite legacy records on every boot.</li>
+        <li>Built a deterministic evidence-publication pipeline enforcing explicit approval + permission gates and named-reviewer sign-off, with automatic staleness detection (HTTP 409) that blocks download of any brief whose underlying facts or permissions changed after review.</li>
+        <li>Implemented a 3-tier confidence model (measured / estimated / unknown) with full source provenance (document ID, excerpt, content hash) on every fact, plus an automatic conflict-detection system that surfaces disputed values for human resolution instead of silently overwriting them.</li>
+        <li>Developed an AI-assisted document pipeline with 4 extract-then-review-then-apply workflows (field updates, customer profile sync, customer-appreciation quote mining, new-engagement creation from a document) powered by AWS Bedrock Converse, with a fully deterministic fallback mode when AI is unavailable.</li>
+        <li>Built a brief-generation engine producing 4 audience-aware formats (project summary, case-study draft, internal win note, statistics page) plus PDF export and a recurring newsletter, with every externally published claim traced back to an approved, permitted fact citation.</li>
+        <li>Delivered a responsive React 18 + TypeScript + Vite frontend with Zod-validated forms mirrored by Pydantic models server-side, a role-adaptive navigation shell, a live 8-metric analytics dashboard, and full i18n support across 14 locales.</li>
+        <li>Established a 213-test automated suite (167 backend pytest, 46 frontend Vitest) covering RBAC boundaries, publication gating, conflict resolution, and data migrations; containerized the full stack with Docker for single-image deployment with host-mounted persistent storage.</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-head">
+        <span class="project-title">Rocket Software</span>
+        <span class="project-type">| Software Engineer-1</span>
+      </div>
       <div class="project-stack">Java 21, Spring Boot 4.1, React, Vite, Docker, Jenkins, Redis, JWT Authentication, RBAC, OpenAPI</div>
       <div class="project-meta">
         <span>Jun 2026 - Present</span>
