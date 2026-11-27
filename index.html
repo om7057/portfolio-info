@@ -533,9 +533,9 @@
 
     <div class="oss-nav" role="tablist" aria-label="Filter by repo">
       <div class="oss-nav-top">
-        <button type="button" class="oss-project-btn" data-project-toggle="OpenTelemetry"><span class="arrow">&#9656;</span> OpenTelemetry <span class="count">(46)</span></button>
+        <button type="button" class="oss-project-btn" data-project-toggle="OpenTelemetry"><span class="arrow">&#9656;</span> OpenTelemetry <span class="count">(48)</span></button>
         <button type="button" class="oss-project-btn" data-project-toggle="Jenkins"><span class="arrow">&#9656;</span> Jenkins <span class="count">(12)</span></button>
-        <button type="button" class="oss-project-btn" data-project-toggle="Jaeger"><span class="arrow">&#9656;</span> Jaeger <span class="count">(12)</span></button>
+        <button type="button" class="oss-project-btn" data-project-toggle="Jaeger"><span class="arrow">&#9656;</span> Jaeger <span class="count">(14)</span></button>
         <button type="button" data-oss-repo="GoFr">GoFr <span class="count">(5)</span></button>
         <button type="button" data-oss-repo="Liquibase">Liquibase <span class="count">(6)</span></button>
         <button type="button" data-oss-repo="Prometheus">Prometheus <span class="count">(3)</span></button>
@@ -546,7 +546,7 @@
       </div>
 
       <div class="oss-subrepos" data-subrepos-for="OpenTelemetry" hidden>
-        <button type="button" data-oss-repo="OpenTelemetry Compile Instrumentation" class="active">OpenTelemetry Compile Instrumentation <span class="count">(20)</span></button>
+        <button type="button" data-oss-repo="OpenTelemetry Compile Instrumentation" class="active">OpenTelemetry Compile Instrumentation <span class="count">(22)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry C++ SDK">OpenTelemetry C++ SDK <span class="count">(11)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Go">OpenTelemetry Go <span class="count">(6)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Go Contrib">OpenTelemetry Go Contrib <span class="count">(5)</span></button>
@@ -560,7 +560,7 @@
         <button type="button" data-oss-repo="Jenkins SSH Agents Plugin">Jenkins SSH Agents Plugin <span class="count">(1)</span></button>
       </div>
       <div class="oss-subrepos" data-subrepos-for="Jaeger" hidden>
-        <button type="button" data-oss-repo="Jaeger">Jaeger <span class="count">(9)</span></button>
+        <button type="button" data-oss-repo="Jaeger">Jaeger <span class="count">(11)</span></button>
         <button type="button" data-oss-repo="Jaeger UI">Jaeger UI <span class="count">(2)</span></button>
         <button type="button" data-oss-repo="Jaeger IDL">Jaeger IDL <span class="count">(1)</span></button>
       </div>
@@ -841,6 +841,24 @@
     <div class="oss-category" data-cat="silent-failure">
       <h3 class="oss-category-title">Silent Failure &amp; Data Loss</h3>
       <p class="oss-category-summary">The recurring pattern across these contributions: code assumes a value, response, or success case is always present, so when it isn't, the failure comes out as a swallowed error, missing data, or a crash instead of a controlled outcome.</p>
+
+      <div class="oss-item" data-repo="OpenTelemetry Compile Instrumentation" style="border-left:3px solid #8a5cff">
+        <div class="oss-item-head"><span class="oss-item-title">Streaming spans reported zero token usage whenever the response omitted a usage object</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">OpenTelemetry Go (Compile Instrumentation)</span><a href="https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1841">PR</a><a href="https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/1251">Issue</a></div>
+        <ul>
+          <li>finalize set gen_ai.usage.input_tokens, output_tokens and total_tokens on every streaming span, but those fields only get assigned when a chunk carries a usage object; OpenAI omits usage on the default streaming path, so every such span published zero tokens, a value that gets quietly averaged into cost-per-request dashboards instead of standing out as missing.</li>
+          <li>processChatChunk and processCompletionChunk now take usage as a pointer so an absent object stays distinguishable from one reporting real zeros, both routed through a small recordUsage helper gated on whether usage arrived rather than whether tokens were nonzero, so a response genuinely reporting zero tokens is still recorded.</li>
+        </ul>
+      </div>
+
+      <div class="oss-item" data-repo="OpenTelemetry Compile Instrumentation" style="border-left:3px solid #8a5cff">
+        <div class="oss-item-head"><span class="oss-item-title">A root-targeted instrumentation was silently skipped whenever its module had zero external dependencies</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">OpenTelemetry Go (Compile Instrumentation)</span><a href="https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1891">PR</a></div>
+        <ul>
+          <li>matchInstrumentationImports checked target.IncludesRoot() inside the per-dependency loop, so a $root-targeted manifest entry was only ever added as a side effect of iterating over that module's dependencies; a module with zero external dependencies never entered the loop body at all, silently dropping the root target despite the code's own comment stating root targets are always added regardless of dependencies.</li>
+          <li>Moved the root-target check into its own pass over entries, computed once up front instead of once per dependency, so it no longer depends on deps being non-empty; verified the bug was real by reverting just the fix and confirming the new test failed against the original code.</li>
+        </ul>
+      </div>
 
       <div class="oss-item" data-repo="Liquibase" style="border-left:3px solid #2f8fff">
         <div class="oss-item-head"><span class="oss-item-title">Re-tagging with a name that was already used left the tag on both the old changeset row and the new one</span></div>
@@ -1247,6 +1265,24 @@
     <div class="oss-category" data-cat="test-coverage">
       <h3 class="oss-category-title">Test Coverage &amp; Feature Extension</h3>
       <p class="oss-category-summary">Filling gaps rather than fixing bugs: missing test coverage, triplicated code that should be one shared implementation, or a new capability built to match an established pattern already used elsewhere in the codebase.</p>
+
+      <div class="oss-item" data-repo="Jaeger" style="border-left:3px solid #60d0e4">
+        <div class="oss-item-head"><span class="oss-item-title">Added a Distributed multi-node ClickHouse schema, the first milestone of the cluster-setups RFC</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">Jaeger</span><a href="https://github.com/jaegertracing/jaeger/pull/10089">PR</a></div>
+        <ul>
+          <li>create_schema only ever created one table per object, which serves a single node or a single shard whose replicas hold every row; it had no layout for a ClickHouse cluster with more than one shard, where reads and writes have to go through a Distributed table that forwards to each shard's own storage table.</li>
+          <li>A cluster block in table_engine names the cluster and makes create_schema create each table twice, a &lt;table&gt;_local storage table and a Distributed table under the public name that forwards to it, sharded by trace ID for spans and trace_id_timestamps and by timestamp for dependencies, with materialized views reading and writing only the storage tables; verified end to end against a real two-shard ClickHouse cluster.</li>
+        </ul>
+      </div>
+
+      <div class="oss-item" data-repo="Jaeger" style="border-left:3px solid #60d0e4">
+        <div class="oss-item-head"><span class="oss-item-title">The release script's version prompt blocked it from running unattended</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">Jaeger</span><a href="https://github.com/jaegertracing/jaeger/pull/10125">PR</a></div>
+        <ul>
+          <li>scripts/release/start.sh always prompted interactively for the new version, so it couldn't run from an automated or agent-driven release, and a typo at the prompt went straight into the tracking issue title; prepare.sh already took everything as arguments, leaving start.sh as the one interactive step in an otherwise scriptable release.</li>
+          <li>Added a -v &lt;version&gt; option that accepts either 2.14.0 or v2.14.0, validates it against a semver pattern before any gh call, and skips the prompt when set, leaving the interactive flow unchanged when it's absent; covered by three new shunit2 cases plus a manual end-to-end dry run against the real tracking-issue output.</li>
+        </ul>
+      </div>
 
       <div class="oss-item" data-repo="OpenTelemetry Compile Instrumentation" style="border-left:3px solid #8a5cff">
         <div class="oss-item-head"><span class="oss-item-title">A hung build had no deadline, and canceling one only killed the direct process, not its compile/link children</span></div>
