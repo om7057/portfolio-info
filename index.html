@@ -529,25 +529,27 @@
 
     <div class="oss-nav" role="tablist" aria-label="Filter by repo">
       <div class="oss-nav-top">
-        <button type="button" class="oss-project-btn" data-project-toggle="OpenTelemetry"><span class="arrow">&#9656;</span> OpenTelemetry <span class="count">(48)</span></button>
+        <button type="button" class="oss-project-btn" data-project-toggle="OpenTelemetry"><span class="arrow">&#9656;</span> OpenTelemetry <span class="count">(50)</span></button>
         <button type="button" class="oss-project-btn" data-project-toggle="Jenkins"><span class="arrow">&#9656;</span> Jenkins <span class="count">(12)</span></button>
         <button type="button" class="oss-project-btn" data-project-toggle="Jaeger"><span class="arrow">&#9656;</span> Jaeger <span class="count">(14)</span></button>
         <button type="button" data-oss-repo="GoFr">GoFr <span class="count">(5)</span></button>
         <button type="button" data-oss-repo="Liquibase">Liquibase <span class="count">(6)</span></button>
         <button type="button" data-oss-repo="Prometheus">Prometheus <span class="count">(3)</span></button>
         <button type="button" data-oss-repo="Juju">Juju <span class="count">(3)</span></button>
+        <button type="button" data-oss-repo="Pebble">Pebble <span class="count">(1)</span></button>
         <button type="button" data-oss-repo="Apicurio Registry">Apicurio Registry <span class="count">(1)</span></button>
         <button type="button" data-oss-repo="Argo CD">Argo CD <span class="count">(1)</span></button>
         <button type="button" data-oss-repo="HAMi">HAMi <span class="count">(1)</span></button>
       </div>
 
       <div class="oss-subrepos" data-subrepos-for="OpenTelemetry" hidden>
-        <button type="button" data-oss-repo="OpenTelemetry Compile Instrumentation" class="active">OpenTelemetry Compile Instrumentation <span class="count">(22)</span></button>
+        <button type="button" data-oss-repo="OpenTelemetry Compile Instrumentation" class="active">OpenTelemetry Compile Instrumentation <span class="count">(23)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry C++ SDK">OpenTelemetry C++ SDK <span class="count">(11)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Go">OpenTelemetry Go <span class="count">(6)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Go Contrib">OpenTelemetry Go Contrib <span class="count">(5)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Semantic Conventions">OpenTelemetry Semantic Conventions <span class="count">(2)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Collector Contrib">OpenTelemetry Collector Contrib <span class="count">(1)</span></button>
+        <button type="button" data-oss-repo="OpenTelemetry Compile Contrib">OpenTelemetry Compile Contrib <span class="count">(1)</span></button>
         <button type="button" data-oss-repo="OpenTelemetry Weaver">OpenTelemetry Weaver <span class="count">(1)</span></button>
       </div>
       <div class="oss-subrepos" data-subrepos-for="Jenkins" hidden>
@@ -837,6 +839,33 @@
     <div class="oss-category" data-cat="silent-failure">
       <h3 class="oss-category-title">Silent Failure &amp; Data Loss</h3>
       <p class="oss-category-summary">The recurring pattern across these contributions: code assumes a value, response, or success case is always present, so when it isn't, the failure comes out as a swallowed error, missing data, or a crash instead of a controlled outcome.</p>
+
+      <div class="oss-item" data-repo="OpenTelemetry Compile Contrib" style="border-left:3px solid #8a5cff">
+        <div class="oss-item-head"><span class="oss-item-title">Informer spans never reflected real handler execution time, no matter how long the handler actually ran</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">OpenTelemetry Go (Compile Instrumentation)</span><a href="https://github.com/open-telemetry/opentelemetry-go-compile-contrib/pull/130">PR</a><a href="https://github.com/open-telemetry/opentelemetry-go-compile-contrib/issues/80">Issue</a></div>
+        <ul>
+          <li>k8s.informer.&lt;kind&gt;.add/update/delete spans wrapped the shared informer's own internal dispatch, whose OnAdd/OnUpdate/OnDelete just enqueue a notification and return almost immediately; the real, caller-registered handler runs later in its own goroutine, entirely outside the span, so a handler that genuinely took real time to run never changed the recorded duration.</li>
+          <li>Hooks AddEventHandlerWithOptions instead, the single method client-go actually invokes the real handler through, wrapping it exactly where and when it's registered; non-shared informers keep their existing wrap path, now skipped only when the handler is already a shared informer or already wrapped, and a nil handler is rejected up front instead of panicking once called.</li>
+        </ul>
+      </div>
+
+      <div class="oss-item" data-repo="Pebble" style="border-left:3px solid #60a5fa">
+        <div class="oss-item-head"><span class="oss-item-title">Malformed notice durations were silently coerced to zero instead of surfacing a parse error</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">Pebble</span><a href="https://github.com/canonical/pebble/pull/1119">PR</a><a href="https://github.com/canonical/pebble/issues/958">Issue</a></div>
+        <ul>
+          <li>jsonNoticeToNotice discarded the error from time.ParseDuration when decoding a notice's expire-after and repeat-after fields, silently converting any malformed non-empty value into a zero duration and hiding the underlying protocol or data error from every caller of Notice, Notices, and WaitNotices.</li>
+          <li>Propagates the parse error instead, while still treating an omitted (empty) duration field as valid rather than an error; covered by new tests for both fields plus the batch Notices path.</li>
+        </ul>
+      </div>
+
+      <div class="oss-item" data-repo="OpenTelemetry Compile Instrumentation" style="border-left:3px solid #8a5cff">
+        <div class="oss-item-head"><span class="oss-item-title">A function_call rule silently skipped a dot-imported, unqualified call to its own target function</span></div>
+        <div class="oss-item-links"><span class="oss-item-repo">OpenTelemetry Go (Compile Instrumentation)</span><a href="https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/pull/1958">PR</a><a href="https://github.com/open-telemetry/opentelemetry-go-compile-instrumentation/issues/1957">Issue</a></div>
+        <ul>
+          <li>matchesCallRule required call.Fun to be a qualified selector (pkg.Function()), so a file that dot-imports the rule's package and calls the function unqualified (New(p) instead of client.New(p)) never reached the check at all; the call was silently skipped and nothing was injected, despite the rule's own docs since incorrectly stating unqualified calls weren't supported.</li>
+          <li>Added a FileDotImports helper mirroring the existing FileImports, and matches an unqualified call when the identifier name matches the rule's function, isn't shadowed by a local declaration, and the file dot-imports the rule's import path; verified non-vacuous by reverting just the behavior change and confirming the new tests fail without it.</li>
+        </ul>
+      </div>
 
       <div class="oss-item" data-repo="OpenTelemetry Compile Instrumentation" style="border-left:3px solid #8a5cff">
         <div class="oss-item-head"><span class="oss-item-title">Streaming spans reported zero token usage whenever the response omitted a usage object</span></div>
